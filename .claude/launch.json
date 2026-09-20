@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8843"],
       "port": 8843
+    },
+    {
+      "name": "preview-with-feed",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev-check.js", "--serve"],
+      "port": 8844
     }
   ]
 }
