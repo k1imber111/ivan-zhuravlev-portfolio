@@ -42,6 +42,11 @@ async function check() {
   assert.ok(channel.title, "не разобрано название канала");
   assert.match(channel.subscribers, /^[\d.,KkМM ]+$/, `не разобран счётчик подписчиков: "${channel.subscribers}"`);
   assert.ok(channel.description.length > 20, "не разобрано описание канала");
+  assert.ok(channel.tags.length >= 3, `тем канала должно быть не меньше 3, получено ${channel.tags.length}`);
+  for (const { tag, url } of channel.tags) {
+    assert.match(tag, /^#[\wА-Яа-яЁё]+$/u, `битая тема: ${tag}`);
+    assert.match(url, /^https:\/\/t\.me\/s\/\w+\?q=%23/, `битая ссылка темы: ${url}`);
+  }
 
   for (const post of posts) {
     assert.ok(Number.isInteger(post.id) && post.id > 0, `битый id поста: ${post.id}`);

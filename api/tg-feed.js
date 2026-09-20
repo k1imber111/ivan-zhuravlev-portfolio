@@ -131,6 +131,27 @@ function backgroundUrl(style) {
 
 /* ---------------------------------------------------------------- парсинг */
 
+/**
+ * Темы канала — самые частые хештеги последних постов.
+ *
+ * Ссылка вида t.me/s/<канал>?q=%23AI открывает в Telegram подборку постов по теме,
+ * поэтому теги полезнее счётчиков: они говорят, о чём канал, и ведут к нужным постам.
+ */
+function collectTags(posts) {
+  const counts = new Map();
+  for (const post of posts) {
+    const found = toPlainText(post.html).match(/#[\p{L}\p{N}_]{2,24}/gu) || [];
+    for (const tag of new Set(found)) counts.set(tag, (counts.get(tag) || 0) + 1);
+  }
+  return [...counts.entries()]
+    // Длинные теги вроде #ИскусственныйИнтеллект занимают на телефоне целую строку,
+    // поэтому оставляем только короткие и не больше шести штук.
+    .filter(([tag]) => tag.length <= 18)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 6)
+    .map(([tag]) => ({ tag, url: `https://t.me/s/${CHANNEL}?q=${encodeURIComponent(tag)}` }));
+}
+
 function parseChannel(html) {
   const counters = {};
   const re = /counter_value">([^<]+)<\/span>\s*<span class="counter_type">([^<]+)</g;
@@ -216,7 +237,9 @@ function parseFeed(html) {
     .reverse()
     .slice(0, MAX_POSTS);
 
-  return { channel: parseChannel(html), posts };
+  const channel = parseChannel(html);
+  channel.tags = collectTags(posts);
+  return { channel, posts };
 }
 
 /* ---------------------------------------------------------------- handler */
@@ -234,7 +257,9 @@ module.exports = async (req, res) => {
 
     // Кэш на стороне Vercel: к Telegram уходит не больше ~12 запросов в час
     // независимо от того, сколько человек открыли сайт.
-    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=86400");
+    // max-age нужен явно: без него браузер кэширует ответ эвристически и опрос раз в
+    // 90 секунд может долго возвращать одно и то же. s-maxage управляет кэшем Vercel.
+    res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=86400");
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.status(200).end(JSON.stringify(feed));
   } catch (error) {

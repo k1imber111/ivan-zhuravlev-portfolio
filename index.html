@@ -338,11 +338,17 @@
   }
   .feed-about h3{font-size:20px;margin-bottom:8px;}
   .feed-about p{font-size:14px;color:var(--text-muted);margin-bottom:18px;}
-  .feed-counters{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:4px;margin-bottom:18px;}
-  .feed-counters div{display:flex;align-items:baseline;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);}
-  .feed-counters div:last-child{border-bottom:none;}
-  .feed-counters b{font-family:var(--font-display);font-size:22px;color:var(--accent);}
-  .feed-counters span{font-size:13px;color:var(--text-muted);}
+  .feed-tags-title{
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--text-dim);margin-bottom:12px;
+  }
+  .feed-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .feed-tags a,.feed-tags span{
+    display:inline-block;padding:5px 11px;border:1px solid var(--border);border-radius:999px;
+    font-family:var(--font-mono);font-size:12px;color:var(--text-muted);
+    text-decoration:none;transition:border-color .15s,color .15s;
+  }
+  .feed-tags a:hover,.feed-tags a:focus-visible{border-color:var(--accent);color:var(--accent);}
   .feed-note{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-top:12px;}
 
   @media (prefers-reduced-motion:reduce){
@@ -600,10 +606,9 @@
             Канал для тех, кто хочет быть в курсе последних достижений искусственного интеллекта
             и применять их на практике: в учёбе, работе, хобби и повседневных задачах.
           </p>
-          <div class="feed-counters" id="tg-counters">
-            <div><b>24</b><span>подписчика</span></div>
-            <div><b>639</b><span>фото</span></div>
-            <div><b>355</b><span>видео</span></div>
+          <div class="feed-tags-title">Темы последних постов</div>
+          <div class="feed-tags" id="tg-tags">
+            <span>#Нейросети</span><span>#OpenSource</span><span>#Автоматизация</span><span>#Инструменты</span>
           </div>
           <a class="btn btn-primary" href="https://t.me/Ai_zon" target="_blank" rel="noopener">Подписаться на AI Zone</a>
           <div class="feed-note">лента обновляется автоматически</div>
@@ -1098,24 +1103,17 @@
       var about = document.getElementById('tg-about');
       if(about && channel.description) about.textContent = channel.description;
 
-      var counters = document.getElementById('tg-counters');
-      if(!counters) return;
-      var rows = [
-        [channel.subscribers, ['подписчик', 'подписчика', 'подписчиков']],
-        [channel.photos, ['фото', 'фото', 'фото']],
-        [channel.videos, ['видео', 'видео', 'видео']]
-      ];
-      counters.textContent = '';
-      rows.forEach(function(row){
-        if(!row[0]) return;
-        var line = el('div');
-        var value = el('b');
-        value.textContent = row[0];
-        var label = el('span');
-        label.textContent = plural(row[0], row[1]).replace(row[0] + ' ', '');
-        line.appendChild(value);
-        line.appendChild(label);
-        counters.appendChild(line);
+      var tags = document.getElementById('tg-tags');
+      if(!tags || !channel.tags || !channel.tags.length) return;
+      tags.textContent = '';
+      channel.tags.forEach(function(item){
+        var chip = el('a');
+        chip.href = item.url;
+        chip.target = '_blank';
+        chip.rel = 'noopener';
+        chip.textContent = item.tag;
+        chip.title = 'Посты канала по теме ' + item.tag;
+        tags.appendChild(chip);
       });
     }
 
