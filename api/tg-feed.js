@@ -255,11 +255,13 @@ module.exports = async (req, res) => {
     const feed = parseFeed(await response.text());
     if (!feed.posts.length) throw new Error("не удалось разобрать ни одного поста");
 
-    // Кэш на стороне Vercel: к Telegram уходит не больше ~12 запросов в час
-    // независимо от того, сколько человек открыли сайт.
-    // max-age нужен явно: без него браузер кэширует ответ эвристически и опрос раз в
-    // 90 секунд может долго возвращать одно и то же. s-maxage управляет кэшем Vercel.
-    res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=86400");
+    // Кэш Vercel: свежим ответ считается 60 секунд, ещё 5 минут его можно отдать
+    // устаревшим, пока в фоне идёт обновление. Окно stale-while-revalidate должно быть
+    // коротким: на сайте с редкими посетителями первый заход после паузы получает
+    // именно устаревшую копию — с окном в сутки это была лента суточной давности.
+    // Если пауза длиннее окна, ответ собирается заново и всегда свежий.
+    // max-age — кэш браузера, он короче интервала опроса на странице (90 секунд).
+    res.setHeader("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.status(200).end(JSON.stringify(feed));
   } catch (error) {
