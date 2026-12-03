@@ -440,7 +440,10 @@
   .app-art{display:flex;align-items:center;justify-content:center;min-height:320px;padding:32px;background:radial-gradient(circle at 50% 45%,#294051 0%,#152232 60%,#101924 100%);}
   .app-art img{width:min(100%,220px);aspect-ratio:1;border-radius:22%;box-shadow:0 18px 38px rgba(0,0,0,.35);}
   .app-art img.aggregate-mark{width:min(100%,280px);aspect-ratio:auto;border-radius:0;box-shadow:none;}
+  .app-art .video-demo{width:100%;padding:0;border:0;background:none;}
   .app-body{display:flex;flex-direction:column;gap:16px;padding:32px;}
+  .app-title{display:flex;align-items:center;gap:12px;}
+  .app-title img{width:42px;height:42px;border-radius:10px;}
   .app-body .card-foot{margin-top:auto;}
   @media (max-width:700px){.app-card{grid-template-columns:1fr;}.app-art{min-height:220px;padding:24px;}.app-art img{width:150px;}.app-body{padding:24px;}}
 
@@ -844,9 +847,17 @@
         <p class="section-note">Поиск по документам на iPhone и объединение Excel-таблиц на Windows.</p>
       </div>
       <div class="app-card reveal">
-        <div class="app-art"><img src="images/normative-icon.png" alt="Иконка приложения «Нормативка»" loading="lazy"></div>
+        <div class="app-art">
+          <figure class="video-demo">
+            <figcaption>Нормативка в работе<span>16 секунд · воспроизвести на сайте</span></figcaption>
+            <video controls playsinline preload="none" poster="images/normativka-video-cover.jpg" aria-label="Демонстрация приложения Нормативка">
+              <source src="videos/normativka.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео. <a href="videos/normativka.mp4">Скачать ролик</a>.
+            </video>
+          </figure>
+        </div>
         <div class="app-body">
-          <div class="card-title">Нормативка</div>
+          <div class="card-title app-title"><img src="images/normative-icon.png" alt="" width="42" height="42">Нормативка</div>
           <p class="card-desc">Приложение собирает документы в локальную библиотеку и помогает быстро найти нужный фрагмент прямо на iPhone. Поиск работает без подключения к интернету; результат ведёт к месту в документе и позволяет скопировать цитату с указанием источника.</p>
           <ul class="feat-list">
             <li>Импорт PDF, DOCX, XLSX, TXT, RTF и CSV из приложения «Файлы»</li>
