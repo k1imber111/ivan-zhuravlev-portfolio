@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Иван Журавлев — Telegram/VK боты и сайты на заказ</title>
-<meta name="description" content="Иван Журавлев — разработчик Telegram- и VK-ботов на Python и сайтов на заказ. Боты и сайты в проде, а не в макетах.">
-<meta property="og:title" content="Иван Журавлев — Telegram/VK боты и сайты">
-<meta property="og:description" content="Telegram- и VK-боты, которые работают на серверах, и сайты, на которые записываются клиенты.">
+<title>Иван Журавлев — боты, iOS-приложение и сайты</title>
+<meta name="description" content="Портфолио Ивана Журавлева: Telegram- и VK-боты на Python, iOS-приложение для поиска по документам и сайты.">
+<meta property="og:title" content="Иван Журавлев — боты, iOS-приложение и сайты">
+<meta property="og:description" content="Telegram- и VK-боты, приложение для поиска по документам на iPhone и сайты.">
 <meta property="og:image" content="https://ivan-zhuravlev-portfolio.vercel.app/images/profile.jpg">
 <meta property="og:url" content="https://ivan-zhuravlev-portfolio.vercel.app/">
 <meta property="og:type" content="website">
@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="Иван Журавлев">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Иван Журавлев — Telegram/VK боты и сайты">
-<meta name="twitter:description" content="Telegram- и VK-боты, которые работают на серверах, и сайты, на которые записываются клиенты.">
+<meta name="twitter:title" content="Иван Журавлев — боты, iOS-приложение и сайты">
+<meta name="twitter:description" content="Telegram- и VK-боты, приложение для поиска по документам на iPhone и сайты.">
 <meta name="twitter:image" content="https://ivan-zhuravlev-portfolio.vercel.app/images/profile.jpg">
 <link rel="canonical" href="https://ivan-zhuravlev-portfolio.vercel.app/">
 <script type="application/ld+json">
@@ -22,9 +22,9 @@
   "name": "Иван Журавлев",
   "url": "https://ivan-zhuravlev-portfolio.vercel.app/",
   "image": "https://ivan-zhuravlev-portfolio.vercel.app/images/profile.jpg",
-  "jobTitle": "Разработчик Telegram- и VK-ботов, веб-разработчик",
+  "jobTitle": "Разработчик ботов, iOS-приложений и сайтов",
   "email": "mailto:k1imber@ya.ru",
-  "knowsAbout": ["Telegram Bot API", "VK API", "Python", "aiogram", "FastAPI", "PostgreSQL", "SQLite", "Разработка сайтов"],
+  "knowsAbout": ["Telegram Bot API", "VK API", "Python", "aiogram", "FastAPI", "PostgreSQL", "SQLite", "SwiftUI", "Разработка сайтов"],
   "sameAs": [
     "https://t.me/sochi10",
     "https://t.me/Ai_zon",
@@ -134,8 +134,6 @@
     body::before{animation:none !important;}
     .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
     .card:hover .card-shots img,.site-card:hover .site-shots img,.site-card:hover{transform:none !important;}
-    .video-play{animation:none !important;}
-    .video-link:hover,.video-link:hover .video-play,.video-link:hover .video-arrow{transform:none !important;}
   }
 
   /* ---------- topbar ---------- */
@@ -430,38 +428,19 @@
   .card-foot a{color:var(--accent);text-decoration:none;}
   .card-foot a:hover{text-decoration:underline;}
 
-  /* ---------- video demo link ---------- */
-  .video-link{
-    display:flex;align-items:center;gap:14px;
-    padding:14px 16px;border-radius:6px;text-decoration:none;
-    background:var(--accent-soft);border:1px solid rgba(245,166,35,0.35);
-    transition:background .18s,border-color .18s,transform .18s;
-  }
-  .video-link:hover{background:rgba(245,166,35,0.18);border-color:var(--accent);transform:translateY(-1px);}
-  .video-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  .video-play{
-    width:38px;height:38px;border-radius:50%;flex-shrink:0;
-    background:var(--accent);color:#1A1204;
-    display:flex;align-items:center;justify-content:center;
-    animation:pulse-accent 2.4s infinite;transition:transform .18s;
-  }
-  .video-play svg{width:16px;height:16px;margin-left:2px;}
-  .video-link:hover .video-play{transform:scale(1.06);animation-play-state:paused;}
-  @keyframes pulse-accent{
-    0%{box-shadow:0 0 0 0 rgba(245,166,35,0.45);}
-    70%{box-shadow:0 0 0 8px rgba(245,166,35,0);}
-    100%{box-shadow:0 0 0 0 rgba(245,166,35,0);}
-  }
-  .video-text{min-width:0;}
-  .video-text b{display:block;font-size:14.5px;font-weight:600;color:var(--text);}
-  .video-text span{display:block;font-size:12.5px;color:var(--text-dim);line-height:1.5;}
-  .video-text .video-meta{
-    font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;
-    text-transform:uppercase;color:var(--accent);margin-top:4px;
-  }
-  .video-arrow{margin-left:auto;font-family:var(--font-mono);color:var(--accent);transition:transform .18s;}
-  .video-link:hover .video-arrow{transform:translateX(4px);}
-  @media (max-width:420px){.video-arrow{display:none;}}
+  /* ---------- video demos ---------- */
+  .video-demo{margin:0;padding:16px;border:1px solid rgba(245,166,35,0.35);border-radius:6px;background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .video-demo figcaption{align-self:stretch;font-size:14px;font-weight:600;color:var(--text);}
+  .video-demo figcaption span{display:block;font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--accent);margin-top:3px;}
+  .video-demo video{display:block;width:min(100%,210px);aspect-ratio:9/16;border-radius:6px;background:var(--bg);object-fit:contain;}
+
+  /* ---------- iOS app ---------- */
+  .app-card{display:grid;grid-template-columns:minmax(220px,32%) 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel);}
+  .app-art{display:flex;align-items:center;justify-content:center;min-height:320px;padding:32px;background:radial-gradient(circle at 50% 45%,#294051 0%,#152232 60%,#101924 100%);}
+  .app-art img{width:min(100%,220px);aspect-ratio:1;border-radius:22%;box-shadow:0 18px 38px rgba(0,0,0,.35);}
+  .app-body{display:flex;flex-direction:column;gap:16px;padding:32px;}
+  .app-body .card-foot{margin-top:auto;}
+  @media (max-width:700px){.app-card{grid-template-columns:1fr;}.app-art{min-height:220px;padding:24px;}.app-art img{width:150px;}.app-body{padding:24px;}}
 
   /* ---------- trading metrics ---------- */
   .metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:4px;}
@@ -541,6 +520,7 @@
       <a href="#feed">Лента</a>
       <a href="#about">Обо мне</a>
       <a href="#bots">Боты</a>
+      <a href="#app">Приложение</a>
       <a href="#sites">Сайты</a>
       <a href="#github">GitHub</a>
       <a href="#contact">Контакты</a>
@@ -564,14 +544,14 @@
         <div class="identity reveal">
           <img class="avatar" src="images/profile.jpg" alt="Иван Журавлев" width="160" height="200">
           <div>
-            <div class="eyebrow" style="margin-bottom:8px;">TELEGRAM · VK · WEB — РАЗРАБОТКА<span class="cursor">_</span></div>
+            <div class="eyebrow" style="margin-bottom:8px;">TELEGRAM · VK · iOS · WEB — РАЗРАБОТКА<span class="cursor">_</span></div>
             <h1 style="margin-bottom:0;">Иван Журавлев</h1>
           </div>
         </div>
         <p class="hero-sub reveal">
           <strong>Telegram- и VK-боты</strong>, работающие в проде на серверах 24/7, и функциональные
-          <strong>сайты</strong> с приятным дизайном. Ниже — не макеты и не концепты,
-          а действующие продукты.
+          <strong>сайты</strong> с приятным дизайном. Также разрабатываю <strong>iOS-приложения</strong>:
+          ниже — мои проекты и их реальные возможности.
         </p>
         <div class="stats-row">
           <div class="stat reveal"><b>3</b><span>бота в проде, 24/7</span></div>
@@ -662,7 +642,7 @@
       <h2 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:20px;">Full-cycle разработка</h2>
       <p class="about-lead reveal">
         Полный цикл разработки: от бота, который парсит контент и адаптирует его через нейросети,
-        до полноценного сайта. Такой подход обеспечивает одинаковое внимание
+        до полноценного сайта и приложения для iPhone. Такой подход обеспечивает одинаковое внимание
         и к архитектуре очереди в PostgreSQL, и к интерфейсу, который видит пользователь.
         <strong>Один Telegram-бот доступен широкой аудитории и работает 24/7.</strong>
       </p>
@@ -731,17 +711,13 @@
             <figure><img src="images/poster-bot-1.png" alt="Список подключённых каналов в Poster TG→VK Bot" loading="lazy"></figure>
             <figure><img src="images/poster-bot-2.png" alt="Настройка целевых площадок публикации в Poster TG→VK Bot" loading="lazy"></figure>
           </div>
-          <a class="video-link reveal" href="https://rutube.ru/shorts/37cfe6533281712d0f907fecdf8124f1/?r=wd" target="_blank" rel="noopener">
-            <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </span>
-            <span class="video-text">
-              <b>Видео: бот в работе</b>
-              <span>Тестовая пересылка поста из Telegram в VK и интерфейс бота изнутри</span>
-              <span class="video-meta">Смотреть на Rutube</span>
-            </span>
-            <span class="video-arrow" aria-hidden="true">→</span>
-          </a>
+          <figure class="video-demo reveal">
+            <figcaption>Poster TG→VK Bot в работе<span>24 секунды · воспроизвести на сайте</span></figcaption>
+            <video controls playsinline preload="none" poster="images/poster-video-cover.jpg" aria-label="Демонстрация Poster TG→VK Bot">
+              <source src="videos/poster-tg-vk.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео. <a href="videos/poster-tg-vk.mp4">Скачать ролик</a>.
+            </video>
+          </figure>
           <ul class="feat-list">
             <li>Публикует текст, фото, видео и альбомы с сохранением форматирования</li>
             <li>Не дублирует посты; при сбоях отключает только проблемную площадку, а не всё сразу</li>
@@ -763,7 +739,7 @@
 
         <div class="card reveal">
           <div class="card-top">
-            <span class="card-title">Parser Bot & Content Manager</span>
+            <span class="card-title">TG Scout — парсер и контент-менеджер</span>
             <span class="status-dot">online</span>
           </div>
           <p class="card-desc">
@@ -772,20 +748,16 @@
             на выбор — и не ломает ссылки при рерайте, в отличие от большинства парсеров.
           </p>
           <div class="card-shots">
-            <figure><img src="images/parser-bot-1.png" alt="Приветственное меню Parser Bot & Content Manager" loading="lazy"></figure>
-            <figure><img src="images/parser-bot-2.png" alt="Карточка поста в очереди модерации с AI-действиями" loading="lazy"></figure>
+            <figure><img src="images/parser-bot-1.png" alt="Приветственное меню TG Scout" loading="lazy"></figure>
+            <figure><img src="images/parser-bot-2.png" alt="Карточка поста TG Scout в очереди модерации с AI-действиями" loading="lazy"></figure>
           </div>
-          <a class="video-link reveal" href="https://rutube.ru/shorts/fc1e1c76e5b00fff75c115de51beabe9/?r=wd" target="_blank" rel="noopener">
-            <span class="video-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </span>
-            <span class="video-text">
-              <b>Видео: бот в работе</b>
-              <span>Демонстрация парсинга и разбор интерфейса бота по шагам</span>
-              <span class="video-meta">Смотреть на Rutube</span>
-            </span>
-            <span class="video-arrow" aria-hidden="true">→</span>
-          </a>
+          <figure class="video-demo reveal">
+            <figcaption>TG Scout в работе<span>28 секунд · воспроизвести на сайте</span></figcaption>
+            <video controls playsinline preload="none" poster="images/scout-video-cover.jpg" aria-label="Демонстрация TG Scout">
+              <source src="videos/tg-scout.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео. <a href="videos/tg-scout.mp4">Скачать ролик</a>.
+            </video>
+          </figure>
           <ul class="feat-list">
             <li>Распознаёт голосовые сообщения через Whisper и делает из них готовые посты</li>
             <li>Очередь модерации и отложенный постинг на любую дату и время</li>
@@ -860,11 +832,38 @@
     </div>
   </section>
 
+  <section class="section section-border" id="app">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">03 — iOS-приложение</div>
+          <h2>Поиск по документам на iPhone</h2>
+        </div>
+        <p class="section-note">Собственный проект на SwiftUI для работы с нормативными и другими документами.</p>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-art"><img src="images/normative-icon.png" alt="Иконка приложения «Нормативка»" loading="lazy"></div>
+        <div class="app-body">
+          <div class="card-title">Нормативка</div>
+          <p class="card-desc">Приложение собирает документы в локальную библиотеку и помогает быстро найти нужный фрагмент прямо на iPhone. Поиск работает без подключения к интернету; результат ведёт к месту в документе и позволяет скопировать цитату с указанием источника.</p>
+          <ul class="feat-list">
+            <li>Импорт PDF, DOCX, XLSX, TXT, RTF и CSV из приложения «Файлы»</li>
+            <li>Распознавание текста в сканированных PDF с помощью OCR</li>
+            <li>Точная фраза, целые слова, подстрока и поиск близких слов с настройками</li>
+            <li>Чтение найденного фрагмента и копирование цитаты с названием документа и местом</li>
+          </ul>
+          <div class="card-tags"><span class="tag">SwiftUI</span><span class="tag">PDFKit</span><span class="tag">Vision OCR</span><span class="tag">Офлайн-поиск</span></div>
+          <div class="card-foot"><span>Нативное iOS-приложение · исходный код закрыт</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-border" id="sites">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="eyebrow">03 — Сайты</div>
+          <div class="eyebrow">04 — Сайты</div>
           <h2>Не шаблоны — вёрстка под задачу</h2>
         </div>
         <p class="section-note">Оба сайта опубликованы и работают: можно открыть и полистать вживую.</p>
@@ -922,10 +921,10 @@
     <div class="wrap">
       <div class="github-box reveal">
         <div>
-          <div class="eyebrow">04 — GitHub</div>
+          <div class="eyebrow">05 — GitHub</div>
           <h2 style="font-size:24px;">Открытая часть кода</h2>
           <p>
-            Репозитории самих ботов закрыты — это коммерческие продукты, исходники которых не раскрываются.
+            Репозитории самих ботов и iOS-приложения закрыты; их исходники не раскрываются.
             На GitHub — описания архитектуры, подходов к задачам и скриншоты, без бизнес-логики.
           </p>
         </div>
@@ -1229,8 +1228,11 @@
       href.indexOf('t.me/Ai_zon') > -1 ? 'channel_tg' :
       href.indexOf('t.me/Poster_TG_VK_bot') > -1 ? 'bot_demo' :
       href.indexOf('github.com') > -1 ? 'github' :
-      href.indexOf('rutube.ru') > -1 ? 'video_demo' : '';
+      href.indexOf('videos/') > -1 ? 'video_demo' : '';
     if(goal) ymGoal(goal);
+  });
+  document.querySelectorAll('.video-demo video').forEach(function(video){
+    video.addEventListener('play', function(){ ymGoal('video_demo'); }, {once:true});
   });
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112844498" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
