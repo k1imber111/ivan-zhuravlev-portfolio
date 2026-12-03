@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#F5A623"/>
+    </marker>
+  </defs>
+  <g fill="#172638" stroke="#547082" stroke-width="1.5">
+    <rect x="16" y="24" width="116" height="84" rx="8"/>
+    <rect x="16" y="132" width="116" height="84" rx="8"/>
+  </g>
+  <g fill="#2B4553">
+    <path d="M24 24h100a8 8 0 0 1 8 8v17H16V32a8 8 0 0 1 8-8Z"/>
+    <path d="M24 132h100a8 8 0 0 1 8 8v17H16v-17a8 8 0 0 1 8-8Z"/>
+  </g>
+  <g fill="#D8E8E3" font-family="monospace" font-size="12" font-weight="bold">
+    <text x="28" y="41">01 · XLS</text>
+    <text x="28" y="149">02 · XLSX</text>
+  </g>
+  <g stroke="#63818C" stroke-width="1" opacity=".8">
+    <path d="M28 66h92M28 82h92M28 98h92M60 55v48M92 55v48"/>
+    <path d="M28 174h92M28 190h92M28 206h92M60 163v48M92 163v48"/>
+  </g>
+  <path d="M134 66h24v54h22M134 174h24v-54h22" fill="none" stroke="#F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="190" y="55" width="114" height="130" rx="9" fill="#1A2A38" stroke="#F5A623" stroke-width="2"/>
+  <path d="M199 55h96a9 9 0 0 1 9 9v20H190V64a9 9 0 0 1 9-9Z" fill="#F5A623"/>
+  <text x="202" y="74" fill="#1A1204" font-family="monospace" font-size="12" font-weight="bold">ИТОГ · XLSX</text>
+  <g stroke="#9AB5B5" stroke-width="1.5" opacity=".85">
+    <path d="M202 103h90M202 124h90M202 145h90M235 92v71M267 92v71"/>
+  </g>
+</svg>

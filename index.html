@@ -1,8 +1,8 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Иван Журавлев — боты, iOS-приложение и сайты</title>
-<meta name="description" content="Портфолио Ивана Журавлева: Telegram- и VK-боты на Python, iOS-приложение для поиска по документам и сайты.">
-<meta property="og:title" content="Иван Журавлев — боты, iOS-приложение и сайты">
-<meta property="og:description" content="Telegram- и VK-боты, приложение для поиска по документам на iPhone и сайты.">
+<title>Иван Журавлев — боты, приложения и сайты</title>
+<meta name="description" content="Портфолио Ивана Журавлева: Telegram- и VK-боты, приложения для iPhone и Windows, сайты.">
+<meta property="og:title" content="Иван Журавлев — боты, приложения и сайты">
+<meta property="og:description" content="Telegram- и VK-боты, поиск по документам на iPhone, Excel-агрегатор для Windows и сайты.">
 <meta property="og:image" content="https://ivan-zhuravlev-portfolio.vercel.app/images/profile.jpg">
 <meta property="og:url" content="https://ivan-zhuravlev-portfolio.vercel.app/">
 <meta property="og:type" content="website">
@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="Иван Журавлев">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Иван Журавлев — боты, iOS-приложение и сайты">
-<meta name="twitter:description" content="Telegram- и VK-боты, приложение для поиска по документам на iPhone и сайты.">
+<meta name="twitter:title" content="Иван Журавлев — боты, приложения и сайты">
+<meta name="twitter:description" content="Telegram- и VK-боты, поиск по документам на iPhone, Excel-агрегатор для Windows и сайты.">
 <meta name="twitter:image" content="https://ivan-zhuravlev-portfolio.vercel.app/images/profile.jpg">
 <link rel="canonical" href="https://ivan-zhuravlev-portfolio.vercel.app/">
 <script type="application/ld+json">
@@ -22,9 +22,9 @@
   "name": "Иван Журавлев",
   "url": "https://ivan-zhuravlev-portfolio.vercel.app/",
   "image": "https://ivan-zhuravlev-portfolio.vercel.app/images/profile.jpg",
-  "jobTitle": "Разработчик ботов, iOS-приложений и сайтов",
+  "jobTitle": "Разработчик ботов, приложений и сайтов",
   "email": "mailto:k1imber@ya.ru",
-  "knowsAbout": ["Telegram Bot API", "VK API", "Python", "aiogram", "FastAPI", "PostgreSQL", "SQLite", "SwiftUI", "Разработка сайтов"],
+  "knowsAbout": ["Telegram Bot API", "VK API", "Python", "aiogram", "FastAPI", "PostgreSQL", "SQLite", "SwiftUI", "openpyxl", "Разработка сайтов"],
   "sameAs": [
     "https://t.me/sochi10",
     "https://t.me/Ai_zon",
@@ -434,10 +434,12 @@
   .video-demo figcaption span{display:block;font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--accent);margin-top:3px;}
   .video-demo video{display:block;width:min(100%,210px);aspect-ratio:9/16;border-radius:6px;background:var(--bg);object-fit:contain;}
 
-  /* ---------- iOS app ---------- */
+  /* ---------- apps ---------- */
   .app-card{display:grid;grid-template-columns:minmax(220px,32%) 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel);}
+  .app-card + .app-card{margin-top:24px;}
   .app-art{display:flex;align-items:center;justify-content:center;min-height:320px;padding:32px;background:radial-gradient(circle at 50% 45%,#294051 0%,#152232 60%,#101924 100%);}
   .app-art img{width:min(100%,220px);aspect-ratio:1;border-radius:22%;box-shadow:0 18px 38px rgba(0,0,0,.35);}
+  .app-art img.aggregate-mark{width:min(100%,280px);aspect-ratio:auto;border-radius:0;box-shadow:none;}
   .app-body{display:flex;flex-direction:column;gap:16px;padding:32px;}
   .app-body .card-foot{margin-top:auto;}
   @media (max-width:700px){.app-card{grid-template-columns:1fr;}.app-art{min-height:220px;padding:24px;}.app-art img{width:150px;}.app-body{padding:24px;}}
@@ -520,7 +522,7 @@
       <a href="#feed">Лента</a>
       <a href="#about">Обо мне</a>
       <a href="#bots">Боты</a>
-      <a href="#app">Приложение</a>
+      <a href="#app">Приложения</a>
       <a href="#sites">Сайты</a>
       <a href="#github">GitHub</a>
       <a href="#contact">Контакты</a>
@@ -544,13 +546,13 @@
         <div class="identity reveal">
           <img class="avatar" src="images/profile.jpg" alt="Иван Журавлев" width="160" height="200">
           <div>
-            <div class="eyebrow" style="margin-bottom:8px;">TELEGRAM · VK · iOS · WEB — РАЗРАБОТКА<span class="cursor">_</span></div>
+            <div class="eyebrow" style="margin-bottom:8px;">TELEGRAM · VK · ПРИЛОЖЕНИЯ · WEB<span class="cursor">_</span></div>
             <h1 style="margin-bottom:0;">Иван Журавлев</h1>
           </div>
         </div>
         <p class="hero-sub reveal">
           <strong>Telegram- и VK-боты</strong>, работающие в проде на серверах 24/7, и функциональные
-          <strong>сайты</strong> с приятным дизайном. Также разрабатываю <strong>iOS-приложения</strong>:
+          <strong>сайты</strong> с приятным дизайном. Также разрабатываю <strong>приложения для iPhone и Windows</strong>:
           ниже — мои проекты и их реальные возможности.
         </p>
         <div class="stats-row">
@@ -642,7 +644,7 @@
       <h2 style="font-size:clamp(26px,3.4vw,34px);margin-bottom:20px;">Full-cycle разработка</h2>
       <p class="about-lead reveal">
         Полный цикл разработки: от бота, который парсит контент и адаптирует его через нейросети,
-        до полноценного сайта и приложения для iPhone. Такой подход обеспечивает одинаковое внимание
+        до полноценного сайта и приложений для iPhone и Windows. Такой подход обеспечивает одинаковое внимание
         и к архитектуре очереди в PostgreSQL, и к интерфейсу, который видит пользователь.
         <strong>Один Telegram-бот доступен широкой аудитории и работает 24/7.</strong>
       </p>
@@ -836,10 +838,10 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="eyebrow">03 — iOS-приложение</div>
-          <h2>Поиск по документам на iPhone</h2>
+          <div class="eyebrow">03 — Приложения</div>
+          <h2>Инструменты для работы с данными</h2>
         </div>
-        <p class="section-note">Собственный проект на SwiftUI для работы с нормативными и другими документами.</p>
+        <p class="section-note">Поиск по документам на iPhone и объединение Excel-таблиц на Windows.</p>
       </div>
       <div class="app-card reveal">
         <div class="app-art"><img src="images/normative-icon.png" alt="Иконка приложения «Нормативка»" loading="lazy"></div>
@@ -854,6 +856,21 @@
           </ul>
           <div class="card-tags"><span class="tag">SwiftUI</span><span class="tag">PDFKit</span><span class="tag">Vision OCR</span><span class="tag">Офлайн-поиск</span></div>
           <div class="card-foot"><span>Нативное iOS-приложение · исходный код закрыт</span></div>
+        </div>
+      </div>
+      <div class="app-card reveal">
+        <div class="app-art"><img class="aggregate-mark" src="images/excel-aggregator.svg" alt="Схема объединения двух Excel-таблиц в один итоговый файл" loading="lazy"></div>
+        <div class="app-body">
+          <div class="card-title">Агрегатор Excel-таблиц</div>
+          <p class="card-desc">Консольная программа для Windows собирает характеристики одних и тех же объектов из нескольких файлов Excel в единую таблицу. Сама предлагает структуру и столбец для сопоставления; перед сборкой пользователь проверяет и при необходимости исправляет найденное.</p>
+          <ul class="feat-list">
+            <li>Читает .xls и .xlsx, распознаёт многострочные шапки и объединённые ячейки</li>
+            <li>Соединяет строки по названиям или номерам объектов, предупреждает о неоднозначностях</li>
+            <li>Позволяет выбрать нужные столбцы и скорректировать распознанную таблицу</li>
+            <li>Сохраняет формат чисел и дат, перечитывает итоговый .xlsx и сверяет данные</li>
+          </ul>
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">openpyxl</span><span class="tag">xlrd</span><span class="tag">Rich</span><span class="tag">PyInstaller</span></div>
+          <div class="card-foot"><span>Windows · консольное приложение</span><a href="https://github.com/k1imber111/excel-aggregator" target="_blank" rel="noopener">код и инструкция →</a></div>
         </div>
       </div>
     </div>
@@ -924,8 +941,8 @@
           <div class="eyebrow">05 — GitHub</div>
           <h2 style="font-size:24px;">Открытая часть кода</h2>
           <p>
-            Репозитории самих ботов и iOS-приложения закрыты; их исходники не раскрываются.
-            На GitHub — описания архитектуры, подходов к задачам и скриншоты, без бизнес-логики.
+            Исходный код Excel-агрегатора открыт. Исходники ботов и iOS-приложения
+            не публикуются.
           </p>
         </div>
         <a class="btn btn-primary" href="https://github.com/k1imber111" target="_blank" rel="noopener">Открыть GitHub →</a>
@@ -976,7 +993,7 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <span>ИВАН ЖУРАВЛЕВ · TELEGRAM / VK BOTS · WEB</span>
+    <span>ИВАН ЖУРАВЛЕВ · BOTS · APPS · WEB</span>
     <span>обновляется по мере новых проектов</span>
   </div>
 </footer>
